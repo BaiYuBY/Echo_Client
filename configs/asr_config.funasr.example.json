@@ -1,0 +1,26 @@
+[{
+  "engine_type": "funasr",
+  "language": "auto",
+  "device": "cuda",
+  "enabled": true,
+  "enable_smart_merge": true,
+  "merge_wait_timeout": 2.0,
+  "pause_resume_timeout": 0.3,
+  "model_size": "base",
+  "fp16": false,
+  "model_path": "C:\\Users\\28407\\.cache\\modelscope\\hub\\models\\FunAudioLLM\\Fun-ASR-Nano-2512",
+  "hotwords": ["你好", "谢谢", "再见"]
+},
+{
+  "engine_type": "whisper",
+  "language": "auto",
+  "device": "cuda",
+  "enabled": true,
+  "enable_smart_merge": true,
+  "merge_wait_timeout": 2.0,
+  "pause_resume_timeout": 0.3,
+  "model_size": "base",
+  "fp16": false,
+  "model_path": "",
+  "hotwords": null
+}]

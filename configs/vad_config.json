@@ -1,0 +1,11 @@
+{
+  "threshold": 0.6,
+  "min_speech_duration": 0.3,
+  "min_silence_duration": 1,
+  "model_type": "silero",
+  "enabled": true,
+  "aggressiveness": 2,
+  "frame_duration": 30,
+  "speech_padding_start": 0.7,
+  "speech_padding_end": 0.7
+}

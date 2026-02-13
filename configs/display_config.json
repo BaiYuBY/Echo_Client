@@ -1,0 +1,6 @@
+{
+  "show_audio_level": true,
+  "update_interval": 0.1,
+  "log_level": "INFO",
+  "color_enabled": true
+}

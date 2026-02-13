@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "output_directory": "tmp",
+  "log_requests": true,
+  "log_responses": true,
+  "log_websocket_messages": true,
+  "include_audio_data": false,
+  "max_files": 1000,
+  "file_prefix": "api_log",
+  "detailed_logging": true
+}

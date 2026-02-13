@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "allowed_languages": ["en"],
+  "detection_method": "whisper",
+  "strict_mode": true,
+  "log_filtered_content": false
+}

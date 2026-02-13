@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "save_audio_segments": true,
+  "audio_output_dir": "debug_audio",
+  "max_segments": 100,
+  "cleanup_on_exit": false
+}

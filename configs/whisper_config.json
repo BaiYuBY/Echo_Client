@@ -1,0 +1,10 @@
+{
+  "model_size": "base",
+  "language": "auto",
+  "device": "cuda",
+  "fp16": false,
+  "enabled": true,
+  "enable_smart_merge": true,
+  "merge_wait_timeout": 2.0,
+  "pause_resume_timeout": 0.3
+}

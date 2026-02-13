@@ -1,0 +1,10 @@
+{
+  "immediate_start": true,
+  "segment_wait_timeout": 60.0,
+  "max_playback_duration": 600.0,
+  "max_queue_size": 100,
+  "enable_reordering": true,
+  "default_sample_rate": 32000,
+  "audio_format": "wav",
+  "session_timeout": 60.0
+}

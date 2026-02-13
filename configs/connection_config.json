@@ -1,0 +1,8 @@
+{
+  "hostname": "localhost",
+  "port": 8765,
+  "connection_mode": "websocket",
+  "timeout": 60,
+  "retry_attempts": 3,
+  "retry_delay": 5
+}

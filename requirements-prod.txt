@@ -1,0 +1,24 @@
+# CLI语音客户端生产环境依赖
+# 基础依赖
+-r requirements.txt
+
+# 生产环境特定依赖
+gunicorn==21.2.0           # WSGI服务器
+gevent==23.7.0             # 异步网络库
+redis==4.6.0               # Redis客户端
+celery==5.3.1              # 任务队列
+flower==2.0.1              # Celery监控
+
+# 监控和日志
+prometheus-client==0.17.1  # Prometheus指标
+structlog==23.1.0          # 结构化日志
+sentry-sdk==1.29.2         # 错误追踪
+
+# 性能优化
+cython==3.0.0              # Python编译器
+numba==0.57.1              # JIT编译器
+psutil==5.9.5              # 系统监控
+
+# 安全
+cryptography==41.0.3       # 加密库
+pyjwt==2.8.0               # JWT令牌

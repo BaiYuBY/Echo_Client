@@ -1,0 +1,205 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cli-voice-client"
+version = "1.0.0"
+description = "CLI语音客户端 - 整合VAD和Whisper的命令行语音交互应用"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "CLI Voice Client Team", email = "team@example.com"}
+]
+maintainers = [
+    {name = "CLI Voice Client Team", email = "team@example.com"}
+]
+keywords = ["voice", "speech", "recognition", "vad", "whisper", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.21.0",
+    "pyaudio>=0.2.11",
+    "websockets>=11.0",
+    "aiohttp>=3.8.0",
+    "pydantic>=2.0.0",
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "asyncio-mqtt>=0.13.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-asyncio>=0.21.0",
+    "hypothesis>=6.75.0",
+    "pre-commit>=3.0.0",
+]
+docs = [
+    "sphinx>=7.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+    "myst-parser>=2.0.0",
+]
+test = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-mock>=3.10.0",
+    "hypothesis>=6.75.0",
+]
+prod = [
+    "gunicorn>=21.0.0",
+    "redis>=4.5.0",
+    "prometheus-client>=0.17.0",
+    "sentry-sdk>=1.29.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/example/cli-voice-client"
+Documentation = "https://cli-voice-client.readthedocs.io"
+Repository = "https://github.com/example/cli-voice-client.git"
+Issues = "https://github.com/example/cli-voice-client/issues"
+Changelog = "https://github.com/example/cli-voice-client/blob/main/CHANGELOG.md"
+
+[project.scripts]
+cli-voice-client = "cli_client.main:main"
+
+[tool.setuptools]
+packages = ["cli_client"]
+
+[tool.setuptools.package-data]
+cli_client = ["configs/*.json", "py.typed"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38', 'py39', 'py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["cli_client"]
+known_third_party = ["numpy", "pyaudio", "websockets", "aiohttp", "pydantic", "click", "rich"]
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    ".eggs",
+    "*.egg-info",
+    ".venv",
+    ".tox",
+]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "pyaudio.*",
+    "hypothesis.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = ["tests"]
+markers = [
+    "unit: 单元测试",
+    "integration: 集成测试",
+    "property: 属性测试",
+    "slow: 慢速测试",
+    "network: 需要网络连接的测试",
+    "audio: 需要音频设备的测试",
+]
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["cli_client"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+    "*/migrations/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "build", "dist"]
+skips = ["B101", "B601"]
+
+[tool.vulture]
+exclude = ["tests/", "build/", "dist/"]
+ignore_decorators = ["@app.route", "@require_*"]
+ignore_names = ["_*", "test_*"]
+make_whitelist = true
+min_confidence = 60
+paths = ["cli_client"]
+sort_by_size = true
+verbose = false

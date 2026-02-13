@@ -1,0 +1,50 @@
+# CLI语音客户端开发环境依赖
+# 基础依赖
+-r requirements.txt
+
+# 开发工具
+black==23.7.0              # 代码格式化
+isort==5.12.0              # 导入排序
+flake8==6.0.0              # 代码检查
+mypy==1.5.1                # 类型检查
+pre-commit==3.3.3          # Git钩子
+
+# 测试工具
+pytest==7.4.0             # 测试框架
+pytest-cov==4.1.0         # 覆盖率测试
+pytest-asyncio==0.21.1    # 异步测试
+pytest-mock==3.11.1       # Mock测试
+pytest-xdist==3.3.1       # 并行测试
+hypothesis==6.82.0         # 属性测试
+factory-boy==3.3.0         # 测试数据工厂
+
+# 调试工具
+debugpy==1.6.7            # 调试器
+ipdb==0.13.13              # 交互式调试器
+pdbpp==0.10.3              # 增强调试器
+
+# 文档工具
+sphinx==7.1.2             # 文档生成
+sphinx-rtd-theme==1.3.0   # 文档主题
+myst-parser==2.0.0        # Markdown支持
+sphinx-autodoc-typehints==1.24.0  # 类型提示文档
+
+# 性能分析
+memory-profiler==0.61.0   # 内存分析
+line-profiler==4.1.1      # 行级性能分析
+py-spy==0.3.14            # 性能监控
+scalene==1.5.26           # CPU/内存分析器
+
+# 构建工具
+build==0.10.0             # 构建工具
+twine==4.0.2              # 发布工具
+wheel==0.41.2             # 打包工具
+
+# 开发服务器
+watchdog==3.0.0           # 文件监控
+livereload==2.6.3         # 自动重载
+
+# 代码质量
+bandit==1.7.5             # 安全检查
+safety==2.3.5             # 依赖安全检查
+vulture==2.9.1            # 死代码检测

@@ -1,0 +1,17 @@
+{
+  "app_name": "CLI语音客户端 (开发版)",
+  "version": "1.0.0-dev",
+  "environment": "development",
+  "language": "zh-CN",
+  "auto_save_conversation": true,
+  "conversation_history_limit": 100,
+  "startup_check_updates": false,
+  "debug_mode": true,
+  "performance_monitoring": false,
+  "error_reporting": false,
+  "log_rotation": false,
+  "max_log_size": "10MB",
+  "log_retention_days": 7,
+  "hot_reload": true,
+  "mock_services": true
+}
